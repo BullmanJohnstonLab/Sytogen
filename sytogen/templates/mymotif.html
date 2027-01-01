@@ -564,21 +564,34 @@ function add_other_RM_motifs() {
 
     function save_rebase() {
         let dict = JSON.parse($('#motifs_dict').html());
-        let out = [];
+        const fields = [
+            'rec_seq',
+            'enz_type',
+            'meth_base',
+            'meth_type',
+            'comp_meth_base',
+            'comp_meth_type'
+        ];
+        const escapeCsv = (value) => {
+            const text = String(value ?? '');
+            return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+        };
+        const out = [fields.join(',')];
         for (let k of Object.keys(dict)) {
             let m = dict[k];
-            out.push(`<enz_type>${m.enz_type || '-1'}`);
-            out.push(`<rec_seq>${m.rec_seq}`);
-            out.push(`<meth_base>${m.meth_base || '-'}`);
-            out.push(`<meth_type>${m.meth_type || '-'}`);
-            out.push(`<comp_meth_base>${m.comp_meth_base || '-'}`);
-            out.push(`<comp_meth_type>${m.comp_meth_type || '-'}`);
-            out.push("<>");
+            out.push([
+                m.rec_seq,
+                m.enz_type || '-1',
+                m.meth_base || '-',
+                m.meth_type || '-',
+                m.comp_meth_base || '-',
+                m.comp_meth_type || '-'
+            ].map(escapeCsv).join(','));
         }
-        let blob = new Blob(out, {type:'text/plain'});
+        let blob = new Blob([out.join('\r\n') + '\r\n'], {type:'text/csv;charset=utf-8'});
         let a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = 'my_motifs.txt';
+        a.download = 'my_motifs.csv';
         a.click();
     }
   </script>

@@ -19,7 +19,7 @@ from Bio.SeqFeature import FeatureLocation, SeqFeature
 
 from sytogen.io import build_record_from_fasta_gff, validate_construct_size
 from sytogen.motif_io import motif_table_records, parse_motif_text
-from sytogen.scripts.codon_bias_estimator import run_codon_bias
+from sytogen.scripts.codon_bias_estimator import run_codon_bias, standard_codon_usage
 from sytogen.scripts.motiffinder_backend import (
     hits_to_gff3,
     hits_to_tsv,
@@ -139,7 +139,10 @@ def _write_sytogen_outputs(output_dir: Path, result, input_record, motif_df, zip
 
 def run_command(args: argparse.Namespace) -> int:
     sequence_record = _parse_sequence(args)
-    codon_df = pd.read_csv(args.codon_usage, sep=None, engine="python")
+    if args.codon_usage is None:
+        codon_df = standard_codon_usage()
+    else:
+        codon_df = pd.read_csv(args.codon_usage, sep=None, engine="python")
     motif_df = parse_motif_text(_read_text(args.motifs))
     params = {
         "topology": args.topology,
@@ -364,7 +367,7 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--sequence", type=Path, required=True, help="Input GenBank or FASTA sequence.")
     run.add_argument("--source-type", choices=("genbank", "fasta"), default="genbank")
     run.add_argument("--gff", type=Path, help="GFF3 annotation file for FASTA input.")
-    run.add_argument("--codon-usage", type=Path, required=True, help="Codon usage CSV/TSV.")
+    run.add_argument("--codon-usage", type=Path, help="Optional codon usage CSV/TSV; defaults to standard codon usage.")
     run.add_argument("--motifs", type=Path, required=True, help="Motif table, REBASE, or MIJAMP file.")
     run.add_argument("--topology", choices=("circular", "linear"), default="circular")
     run.add_argument("--preserve-gc", action="store_true")
