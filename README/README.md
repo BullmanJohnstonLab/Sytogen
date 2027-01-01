@@ -91,8 +91,9 @@ sytogen run \
 `mymotifs parse` accepts CSV, TSV, REBASE, and MIJAMP motif files. `sytogen run`
 accepts GenBank directly, or FASTA with `--source-type fasta --gff annotations.gff3`,
 and writes the edited sequence, decision matrix, motif summaries, and validation
-JSON to the output directory. Use `--assembly-plan` to include assembly fragments
-and primers.
+JSON to the output directory. `--codon-usage` is optional; when omitted, the
+standard codon usage table is used. Use `--assembly-plan` to include assembly
+fragments and primers.
 
 `codon-bias` also accepts `--fasta genome.fasta --gff annotations.gff3`. `motif-finder`
 accepts GenBank or FASTA with optional GFF3 annotations, supports multiple sequence

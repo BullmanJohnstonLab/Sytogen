@@ -80,6 +80,22 @@ def test_run_writes_pipeline_artifacts(tmp_path):
     ] == 0
 
 
+def test_run_codon_usage_is_optional(tmp_path):
+    output_dir = tmp_path / "run-standard-codon-usage"
+
+    assert main([
+        "run",
+        "--sequence",
+        str(FIXTURES / "pScout.gbk"),
+        "--motifs",
+        str(FIXTURES / "motiffinder_pScout" / "motiffinder_summary.tsv"),
+        "--output-dir",
+        str(output_dir),
+    ]) == 0
+
+    assert (output_dir / "summary.json").is_file()
+
+
 def test_codon_bias_writes_generated_sequence_artifacts(tmp_path):
     output_dir = tmp_path / "codon-bias"
 

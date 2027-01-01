@@ -68,6 +68,8 @@ def test_mymotif_page_exposes_common_motif_and_methylation_columns():
     assert "common-motif-options" in html
     assert "R.EcoRI: GAATTC" in html
     assert "Methylated base (-)" in html
+    assert "text/csv;charset=utf-8" in html
+    assert "my_motifs.csv" in html
 
 
 def test_mymotif_page_includes_known_motif_methylation_defaults():
